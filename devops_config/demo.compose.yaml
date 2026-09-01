@@ -1,0 +1,59 @@
+services:
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASS:-demoroot}
+      MYSQL_DATABASE: ${DB_NAME:-linksawordkening}
+      MYSQL_USER: ${DB_USER:-demo}
+      MYSQL_PASSWORD: ${DB_PASS:-demopass}
+    volumes:
+      - ../documents/bdd/linksawordkening-db.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./demo-seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+      - db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-p${DB_ROOT_PASS:-demoroot}"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+
+  web:
+    image: linksawordkening:demo
+    build:
+      context: ..
+      dockerfile: devops_config/dockerimage.dockerfile
+      args:
+        REACT_APP_API_URL: http://${PUBLIC_HOST:-localhost}:${WEB_PORT:-8080}/api/
+        REACT_APP_WS_URL: ws://${PUBLIC_HOST:-localhost}:${WS_PORT:-8765}/game
+        WS_PATH: /game
+    environment:
+      DB_HOST: db
+      DB_NAME: ${DB_NAME:-linksawordkening}
+      DB_USER: ${DB_USER:-demo}
+      DB_PASS: ${DB_PASS:-demopass}
+      JWT_SECRET: ${JWT_SECRET:-demo0000000000000000000000000000000000000000000000000000000000}
+      JWT_DOMAIN: ${PUBLIC_HOST:-localhost}
+      MAIL_ADDRESS: demo@example.test
+      MAIL_PASSWORD: unused
+      APP_HOST: http://${PUBLIC_HOST:-localhost}:${WEB_PORT:-8080}/
+      APP_API_URL: http://${PUBLIC_HOST:-localhost}:${WEB_PORT:-8080}/api/
+    ports:
+      - "${WEB_PORT:-8080}:80"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+    init: true
+
+  game:
+    image: linksawordkening:demo
+    command: /usr/local/bin/game-server.sh
+    ports:
+      - "${WS_PORT:-8765}:8765"
+    depends_on:
+      - web
+    restart: unless-stopped
+    init: true
+
+volumes:
+  db-data:
