@@ -37,7 +37,7 @@ pip install -r requirements.txt
 Si vous n'avez pas de fichier `requirements.txt`, vous pouvez installer le module websockets manuellement :
 
 ```bash
-pip install websockets
+pip install websockets==13.1
 ```
 
 ## Utilisation

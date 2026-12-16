@@ -30,7 +30,7 @@ Technolgie | Version | Partie associée |
 <span style="color: #68A063">Node.js<span> | ``20.12`` | Site react
 <span style="color: #CB3837">NPM</span> | ``10.5`` | Site react
 <span style="color: #885630">Composer</span> | ``2.7`` | API PHP
-<span style="color: #777BB4">PHP</span> | ``8.2`` | API PHP
+<span style="color: #777BB4">PHP</span> | ``8.3`` | API PHP
 <span style="color: #B22222">Java</span> | ``19`` | Moteur de jeu
 <span style="color: #FFD343">Python</span> | ``3.12`` | Serveur jeu multijoueur
 

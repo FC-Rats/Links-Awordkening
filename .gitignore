@@ -15,3 +15,5 @@ Game/server/data/__pycache__
 Game/server/classes/__pycache__
 api/vendor
 documents/reporting
+devops_config/.env
+devops_config/demo.env

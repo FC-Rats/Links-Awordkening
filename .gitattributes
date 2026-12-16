@@ -1,0 +1,13 @@
+* text=auto eol=lf
+
+*.sh   text eol=lf
+*.bat  text eol=crlf
+
+*.bin  binary
+*.lex  binary
+*.jar  binary
+*.exe  binary
+*.png  binary
+*.jpg  binary
+*.ico  binary
+*.ser  binary
